@@ -1,0 +1,45 @@
+… app
+… empleados
+… galeria
+… nuevo
+… balanceador
+… seguridad
+  (security groups y puerto del RDS omitidos: use --aws)
+  (RDS omitido: falta rds_endpoint en el config.json, o use --aws)
+  (SSH en otro puerto omitido: falta ssh_puerto en el config.json)
+… monitoreo
+  (monitoreo omitido: use --aws para revisar su alarma y su suscripción)
+
+App
+  ✔     5/5  La app responde en /empresa  HTTP 200
+  ✔     5/5  Muestra el nombre de la empresa
+Empleados
+  ✔     3/3  La página responde  HTTP 200
+  ✔   12/12  Muestra los empleados de la base de datos  21 de 21 empleados de ejemplo
+Galería
+  ✔     3/3  La página muestra imágenes  10 imágenes en la página
+  ✔     3/3  La API entrega {"images": [...]} con la API key  HTTP 200, 10 URLs
+  ✔     3/3  Las URLs de las imágenes abren desde el navegador  6 de 6 abren
+  ✔     3/3  La API rechaza peticiones sin API key  sin llave respondió HTTP 401
+  ✔     3/3  El bucket de imágenes no es público  el listado anónimo está denegado (403)
+Nuevo empleado
+  ✔     4/4  La API rechaza peticiones sin API key  sin llave respondió HTTP 401
+  ✔     4/4  La API registra con la API key (2xx)  HTTP 201 {"id": 27, "mensaje": "Empleado registrado"}
+  ✔     2/2  El formulario de la app registra (2xx)  HTTP 201
+  ✔     5/5  El empleado registrado aparece en el directorio
+Balanceador
+  ✔     5/5  Dos servidores distintos (identificador visible)  identificadores vistos: 4008240719796189127, 5228504412501391303
+  ✔     2/2  Aparece la página de error  38 de 120 respuestas sin identificador de servidor
+  ✔     2/2  La página de error está en un bucket privado de S3  el listado anónimo está denegado (403)
+  ✔     6/6  Reparto parejo entre las tres respuestas  189127: 30%; 391303: 38%; error: 32%  (se espera 22 % – 45 % cada una)
+  ✔     2/2  Las respuestas se alternan al azar  cambia de respuesta en 67% de las peticiones
+  ✔     3/3  La app consulta el balanceador (LOAD_BALANCER_URL)
+Seguridad (autoevaluación, no suma puntos)
+  ✘    auto  El puerto 22 de la app no responde desde este computador  puerto 22: abierto (SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20)
+
+Puntaje automático: 75 / 75
+
+Para revisar a mano (el script no puede decidirlo solo):
+  ? El puerto 22 responde desde este computador: puede estar abierto a todo internet o restringido a un origen que incluye esta red. Pida la captura del security group (regla de entrada del puerto 22) o ejecute con --aws con las credenciales del grupo
+El monitoreo (10 puntos) lo califica el profesor con el correo de alerta que usted le reenvía.
+El informe de arquitectura y la estimación de costos (15 puntos) también los califica el profesor.

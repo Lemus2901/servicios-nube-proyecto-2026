@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>503 · Servicio no disponible — NexaCloud</title>
+<style>
+  :root{
+    --bg:#0b1220; --card:#131c2e; --line:#22304a;
+    --txt:#e8eef7; --muted:#93a3bd; --accent:#4f9cf9; --warn:#f5a524;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, #1b2a45 0%, transparent 60%),
+      radial-gradient(900px 500px at 110% 110%, #17233a 0%, transparent 55%),
+      var(--bg);
+    color:var(--txt);
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    padding:24px;
+  }
+  .card{
+    width:100%;max-width:640px;background:linear-gradient(180deg,#16213a 0%,var(--card) 100%);
+    border:1px solid var(--line);border-radius:18px;padding:44px 40px;
+    box-shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+  .dot{width:12px;height:12px;border-radius:3px;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+  .brand span{font-weight:600;letter-spacing:.14em;font-size:12px;text-transform:uppercase;color:var(--muted)}
+  .code{font-size:72px;font-weight:700;line-height:1;letter-spacing:-.03em;
+        background:linear-gradient(135deg,var(--warn),#ff7a59);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h1{font-size:26px;font-weight:600;margin:14px 0 10px}
+  p{color:var(--muted);line-height:1.65;font-size:15px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+  .chip{font-size:12px;color:var(--muted);background:#0e1728;border:1px solid var(--line);
+        border-radius:999px;padding:6px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .note{margin-top:22px;font-size:13px;color:#6f8099}
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand"><div class="dot"></div><span>NexaCloud · Intranet</span></div>
+    <div class="code">503</div>
+    <h1>Servicio no disponible</h1>
+    <p>
+      El servidor que atiende esta solicitud no está disponible en este momento.
+      El balanceador de carga envió tu petición a la ruta de contingencia.
+    </p>
+    <p class="note">Vuelve a cargar la página en unos segundos: el balanceador redistribuye las solicitudes.</p>
+    <div class="meta">
+      <span class="chip">HTTP 503</span>
+      <span class="chip">Service Unavailable</span>
+      <span class="chip">nexacloud</span>
+    </div>
+  </main>
+</body>
+</html>

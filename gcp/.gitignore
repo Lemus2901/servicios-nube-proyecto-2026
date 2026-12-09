@@ -1,0 +1,10 @@
+.build/
+.terraform/
+*.tfstate*
+*.tfvars
+config.json
+.env
+*.pem
+docs/enunciado-aws.txt
+docs/informe-aws.txt
+docs/readme-app.md

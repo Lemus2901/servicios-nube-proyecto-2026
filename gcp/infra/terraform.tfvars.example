@@ -1,0 +1,16 @@
+# Copia este archivo como terraform.tfvars y completa tus datos.
+# terraform.tfvars esta ignorado por git: no lo subas.
+
+project_id = "nexacloud-pxzu-2026"
+region     = "us-central1"
+
+# IP publica desde la que te conectas por SSH (un solo host, /32).
+my_ip = "203.0.113.10/32"
+
+# Correo que recibe las alertas de Cloud Monitoring.
+alert_email = "tu-correo@ejemplo.com"
+
+# Opcionales (tienen valores por defecto en variables.tf):
+# company_name = "NexaCloud"
+# app_repo_url = "https://github.com/vincent-restrepo/servicios-nube-proyecto-2026"
+# app_commit   = "094ccc6f156d8be32532a066737473f467360fa5"
